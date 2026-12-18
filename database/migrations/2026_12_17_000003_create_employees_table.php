@@ -1,0 +1,3 @@
+<?php
+use Illuminate\Database\Migrations\Migration;use Illuminate\Database\Schema\Blueprint;use Illuminate\Support\Facades\Schema;
+return new class extends Migration {public function up():void{Schema::create('employees',function(Blueprint $t){$t->id();$t->string('first_name');$t->string('last_name');$t->string('email')->unique();$t->string('phone',30)->nullable();$t->foreignId('department_id')->constrained()->restrictOnDelete();$t->foreignId('designation_id')->constrained()->restrictOnDelete();$t->date('date_of_birth')->nullable();$t->date('hire_date');$t->decimal('salary',12,2);$t->boolean('is_active')->default(true);$t->softDeletes();$t->timestamps();});}public function down():void{Schema::dropIfExists('employees');}};
